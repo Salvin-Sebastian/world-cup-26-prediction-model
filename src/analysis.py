@@ -1,11 +1,6 @@
-# %% [markdown]
-# # MuFifa 2026 World Cup Prediction
 # This notebook explores the datasets and builds models to predict the 8 knockout matches from the Quarter Finals onward for the 2026 World Cup.
 
-# %% [markdown]
-# ## 1. Environment Setup & Data Loading
 
-# %%
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
@@ -28,10 +23,7 @@ player_performance = pd.read_csv(os.path.join(data_dir, "fifa_world_cup_2026_pla
 print(f"Results shape: {results.shape}")
 print(f"Player performance shape: {player_performance.shape}")
 
-# %% [markdown]
-# ## 2. Exploratory Data Analysis (EDA)
 
-# %%
 # Check missing values
 print("Results missing values:\n", results.isnull().sum())
 print("\nPlayer performance missing values:\n", player_performance.isnull().sum())
@@ -39,10 +31,8 @@ print("\nPlayer performance missing values:\n", player_performance.isnull().sum(
 # Display sample of results
 print(results.tail())
 
-# %% [markdown]
 # Let's filter for matches after 2000 to focus on modern football era.
 
-# %%
 results['date'] = pd.to_datetime(results['date'])
 modern_results = results[results['date'].dt.year >= 2000].copy()
 
@@ -56,10 +46,7 @@ modern_results['outcome'] = np.where(
 print("Outcome distribution (Modern Era):")
 print(modern_results['outcome'].value_counts(normalize=True))
 
-# %% [markdown]
-# ## 3. Feature Engineering for Team Strength
 
-# %%
 # Calculate historical win rates and goals scored/conceded for each team
 home_stats = modern_results.groupby('home_team').agg(
     home_matches=('home_team', 'count'),
@@ -87,10 +74,7 @@ team_stats['avg_goals_conceded'] = (team_stats['home_goals_conceded'] + team_sta
 top_teams = team_stats[team_stats['total_matches'] >= 50].sort_values(by='win_rate', ascending=False).head(10)
 print(top_teams[['win_rate', 'avg_goals_scored', 'avg_goals_conceded']])
 
-# %% [markdown]
-# ## 4. Modeling: Match Outcome & Score Prediction
 
-# %%
 # We will use Poisson Regression for score prediction
 # For simplicity in this baseline, we use the average goals as lambda for a Poisson distribution
 from scipy.stats import poisson
@@ -119,11 +103,8 @@ def predict_match(home_team, away_team):
 print("Brazil vs France Expected Goals:")
 print(predict_match("Brazil", "France"))
 
-# %% [markdown]
-# ## 5. Simulating the Knockout Bracket
 # Since we need to predict the Quarter Finalists onwards, let's select 8 top contenders based on historical win rates and current FIFA rankings (approximated here by our win_rate metric).
 
-# %%
 qf_teams = [
     "Brazil", "France", "Argentina", "England", 
     "Spain", "Germany", "Portugal", "Netherlands"
@@ -218,11 +199,8 @@ predictions.append(m)
 df_predictions = pd.DataFrame(predictions)
 print(df_predictions)
 
-# %% [markdown]
-# ## 6. Predicting Goal Scorers
 # We will use the `player_performance` dataset to pick the top goal scorers based on their xG (Expected Goals) or Goals.
 
-# %%
 player_performance.head()
 
 def predict_scorers(team, num_goals):
@@ -253,10 +231,7 @@ for idx, row in df_predictions.iterrows():
 
 print(df_predictions)
 
-# %% [markdown]
-# ## 7. Export to Submission Format
 
-# %%
 template_cols = ['match_id', 'stage', 'home_team', 'away_team', 'predicted_home_score', 
                  'predicted_away_score', 'predicted_scorers_home', 'predicted_scorers_away', 'predicted_winner']
 
