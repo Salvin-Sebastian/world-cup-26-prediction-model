@@ -1,0 +1,9 @@
+match_id,stage,home_team,away_team,predicted_home_score,predicted_away_score,predicted_scorers_home,predicted_scorers_away,predicted_winner
+QF_001,Quarter Final,Brazil,France,2,1,"23,26",26,Brazil
+QF_002,Quarter Final,Argentina,England,1,2,26,"25,25",England
+QF_003,Quarter Final,Spain,Germany,2,1,"21,25",25,Spain
+QF_004,Quarter Final,Portugal,Netherlands,2,1,"21,26",23,Portugal
+SF_001,Semi Final,Brazil,England,2,1,"23,26",25,Brazil
+SF_002,Semi Final,Spain,Portugal,2,1,"21,25",21,Spain
+TP_001,Third Place Play-off,England,Portugal,2,1,"25,25",21,England
+F_001,Final,Brazil,Spain,1,2,23,"21,25",Spain
